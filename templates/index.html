@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}AgriPredict AI - Precision Crop Recommender{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Hero Banner -->
+    <div class="col-12">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="display-5 mb-2"><i class="fa-solid fa-leaf me-2"></i> AgriPredict AI Enterprise</h1>
+                <p class="lead mb-0">Production-grade soil analyzer and agronomic diagnostic system. Auto-extract report metrics, fetch regional weather climatologies, and generate crop certificates.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center g-4">
+    <!-- Form & Utility Cards (Centered Col) -->
+    <div class="col-lg-9 col-xl-8">
+        <!-- Parameters Entry Card -->
+        <div id="parametersEntryCard" class="card p-4 shadow-sm">
+            <h4 class="mb-4 text-primary"><i class="fa-solid fa-sliders me-2"></i> Soil & Climate Parameters</h4>
+            <form id="recommendForm" novalidate>
+                <!-- Soil Nutrients NPK -->
+                <h5 class="mb-3 text-secondary border-bottom pb-2"><i class="fa-solid fa-flask-vial me-2"></i> Soil Nutrients (NPK)</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label for="nitrogen" class="form-label" data-bs-toggle="tooltip" title="Nitrogen content in soil (mg/kg). Range: 0 to 150.">
+                            Nitrogen (N) <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">N</span>
+                            <input type="number" step="any" min="0" max="150" class="form-control" id="nitrogen" placeholder="e.g. 90" required>
+                            <div class="invalid-feedback">Range: 0 - 150 mg/kg</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="phosphorus" class="form-label" data-bs-toggle="tooltip" title="Phosphorus content in soil (mg/kg). Range: 5 to 150.">
+                            Phosphorus (P) <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">P</span>
+                            <input type="number" step="any" min="5" max="150" class="form-control" id="phosphorus" placeholder="e.g. 50" required>
+                            <div class="invalid-feedback">Range: 5 - 150 mg/kg</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="potassium" class="form-label" data-bs-toggle="tooltip" title="Potassium content in soil (mg/kg). Range: 5 to 300.">
+                            Potassium (K) <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">K</span>
+                            <input type="number" step="any" min="5" max="300" class="form-control" id="potassium" placeholder="e.g. 40" required>
+                            <div class="invalid-feedback">Range: 5 - 300 mg/kg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Climate Factors -->
+                <h5 class="mb-3 text-secondary border-bottom pb-2"><i class="fa-solid fa-cloud-sun-rain me-2"></i> Environmental Factors</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="temperature" class="form-label" data-bs-toggle="tooltip" title="Average temperature (°C). Range: 0 to 50.">
+                            Temperature (°C) <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <input type="number" step="any" min="0" max="50" class="form-control" id="temperature" placeholder="e.g. 24.5" required>
+                        <div class="invalid-feedback">Range: 0 - 50 °C</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="humidity" class="form-label" data-bs-toggle="tooltip" title="Relative atmospheric humidity (%). Range: 10 to 100.">
+                            Humidity (%) <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <input type="number" step="any" min="10" max="100" class="form-control" id="humidity" placeholder="e.g. 80" required>
+                        <div class="invalid-feedback">Range: 10 - 100 %</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ph" class="form-label" data-bs-toggle="tooltip" title="Soil pH level. Range: 3.5 to 10.0.">
+                            Soil pH <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <input type="number" step="any" min="3.5" max="10" class="form-control" id="ph" placeholder="e.g. 6.5" required>
+                        <div class="invalid-feedback">Range: 3.5 - 10.0</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="rainfall" class="form-label" data-bs-toggle="tooltip" title="Average seasonal rainfall (mm). Range: 20 to 500.">
+                            Rainfall (mm) <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size: 0.8rem;"></i>
+                        </label>
+                        <input type="number" step="any" min="20" max="500" class="form-control" id="rainfall" placeholder="e.g. 200" required>
+                        <div class="invalid-feedback">Range: 20 - 500 mm</div>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-magnifying-glass-chart me-2"></i> Recommend Crop
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Full-screen AI Loading Overlay -->
+<div id="aiLoadingOverlay" style="display: none; position: fixed; inset: 0; background: rgba(255, 255, 255, 0.95); z-index: 9999; flex-direction: column; align-items: center; justify-content: center;">
+    <div class="spinner-border text-success mb-3" style="width: 3.5rem; height: 3.5rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <h4 class="text-success fw-bold">AgriPredict AI Model</h4>
+    <p class="text-muted small">Running Random Forest Classifier & analyzing soil profile...</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // ── Next Phase Button ──────────────────────────────────────
+        const btnNext = document.getElementById('btnNextPhase');
+
+        // Watch for when the result card becomes visible (after recommendation)
+        const resultCard = document.getElementById('resultCard');
+        if (resultCard && btnNext) {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(m) {
+                    if (resultCard.style.display !== 'none' &&
+                        !resultCard.classList.contains('d-none')) {
+                        // Show the Next Phase button with animation
+                        btnNext.style.removeProperty('display');
+                        btnNext.style.display = 'flex';
+                        btnNext.style.opacity = '0';
+                        btnNext.style.transform = 'translateY(10px)';
+                        btnNext.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                        setTimeout(function() {
+                            btnNext.style.opacity = '1';
+                            btnNext.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                });
+            });
+            observer.observe(resultCard, { attributes: true, attributeFilter: ['style', 'class'] });
+        }
+
+        // Also hook into the recommend form submit to show button after result loads
+        const recommendForm = document.getElementById('recommendForm');
+        if (recommendForm && btnNext) {
+            recommendForm.addEventListener('submit', function() {
+                // Hide first on new submission
+                btnNext.style.display = 'none';
+                // Show after result loads (2.5 sec delay to let AJAX complete)
+                setTimeout(function() {
+                    if (document.getElementById('resultCard') &&
+                        document.getElementById('resultCard').style.display !== 'none') {
+                        btnNext.style.removeProperty('display');
+                        btnNext.style.display = 'flex';
+                        btnNext.style.opacity = '0';
+                        btnNext.style.transform = 'translateY(10px)';
+                        btnNext.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                        setTimeout(function() {
+                            btnNext.style.opacity = '1';
+                            btnNext.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                }, 2500);
+            });
+        }
+
+        // Helper to route to crop details
+        function goToCropDetails() {
+            const cropName = document.getElementById('resCropName').innerText.trim();
+            if (cropName) {
+                window.location.href = '/crop-details/' + encodeURIComponent(cropName);
+            }
+        }
+
+        // Click → Go to Crop Details (next phase)
+        if (btnNext) {
+            btnNext.addEventListener('click', function() {
+                btnNext.innerHTML = '<span><i class="fa-solid fa-spinner fa-spin me-2"></i> Fetching Crop Details...</span>';
+                btnNext.disabled = true;
+                setTimeout(goToCropDetails, 400);
+            });
+        }
+
+        // Click on crop name/icon → Go to Crop Details
+        const resCropIcon = document.getElementById('resCropIcon');
+        const resCropName = document.getElementById('resCropName');
+        if (resCropIcon) {
+            resCropIcon.style.cursor = 'pointer';
+            resCropIcon.addEventListener('click', goToCropDetails);
+        }
+        if (resCropName) {
+            resCropName.style.cursor = 'pointer';
+            resCropName.addEventListener('click', goToCropDetails);
+        }
+    });
+</script>
+{% endblock %}

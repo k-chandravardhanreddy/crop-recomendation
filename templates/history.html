@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}AgriPredict AI - Analysis Log History{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h2 class="text-primary mb-0"><i class="fa-solid fa-history me-2"></i> Recommendation History</h2>
+            <p class="text-muted mb-0">Review previously generated soil predictions, apply filters, download reports, or delete log entries.</p>
+        </div>
+        <div class="text-md-end">
+            <a href="{{ url_for('export_csv') }}" class="btn btn-outline-success">
+                <i class="fa-solid fa-file-csv me-1"></i> Export History to CSV
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Search & Filtering Panel -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card p-3">
+            <div class="row g-3 align-items-center">
+                <!-- Search Box -->
+                <div class="col-md-6 col-lg-7">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="historySearch" class="form-control" placeholder="Search by crop, dates, or specific soil metrics values...">
+                    </div>
+                </div>
+                <!-- Crop Filter -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-filter"></i></span>
+                        <select id="filterCrop" class="form-select">
+                            <option value="">All Crop Classes</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Groundnut">Groundnut</option>
+                            <option value="Tomato">Tomato</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Onion">Onion</option>
+                            <option value="Soybean">Soybean</option>
+                            <option value="Chickpea">Chickpea</option>
+                            <option value="Black Gram">Black Gram</option>
+                            <option value="Green Gram">Green Gram</option>
+                            <option value="Pigeon Pea">Pigeon Pea</option>
+                            <option value="Banana">Banana</option>
+                            <option value="Mango">Mango</option>
+                            <option value="Coconut">Coconut</option>
+                            <option value="Coffee">Coffee</option>
+                            <option value="Jute">Jute</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- History Records Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="historyTable">
+                    <thead class="table-success-subtle">
+                        <tr>
+                            <th scope="col" class="py-3">Date & Time</th>
+                            <th scope="col" class="py-3">Soil (N-P-K)</th>
+                            <th scope="col" class="py-3">Climate (Temp/Hum)</th>
+                            <th scope="col" class="py-3">pH / Rainfall</th>
+                            <th scope="col" class="py-3">Recommended Crop</th>
+                            <th scope="col" class="py-3">Confidence</th>
+                            <th scope="col" class="py-3 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if predictions|length > 0 %}
+                            {% for pred in predictions %}
+                            <tr data-crop-name="{{ pred.crop_name }}">
+                                <td>
+                                    <div class="fw-semibold">{{ pred.timestamp.split(' ')[0] }}</div>
+                                    <div class="small text-muted">{{ pred.timestamp.split(' ')[1] }}</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border p-2 small">
+                                        N: <strong>{{ pred.N|int }}</strong> | P: <strong>{{ pred.P|int }}</strong> | K: <strong>{{ pred.K|int }}</strong>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="small">{{ "%.1f"|format(pred.temperature) }} °C / {{ "%.1f"|format(pred.humidity) }}%</span>
+                                </td>
+                                <td>
+                                    <span class="small">pH: {{ "%.2f"|format(pred.ph) }} / {{ "%.1f"|format(pred.rainfall) }} mm</span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-success d-flex align-items-center gap-2">
+                                        <span style="font-size: 1.3rem;">
+                                            {% if pred.crop_name == 'Rice' %}🌾
+                                            {% elif pred.crop_name == 'Wheat' %}🌾
+                                            {% elif pred.crop_name == 'Maize' %}🌽
+                                            {% elif pred.crop_name == 'Cotton' %}☁️
+                                            {% elif pred.crop_name == 'Sugarcane' %}🎋
+                                            {% elif pred.crop_name == 'Groundnut' %}🥜
+                                            {% elif pred.crop_name == 'Tomato' %}🍅
+                                            {% elif pred.crop_name == 'Potato' %}🥔
+                                            {% elif pred.crop_name == 'Onion' %}🧅
+                                            {% elif pred.crop_name == 'Soybean' %}🌱
+                                            {% elif pred.crop_name == 'Chickpea' %}🫘
+                                            {% elif pred.crop_name == 'Black Gram' %}🫘
+                                            {% elif pred.crop_name == 'Green Gram' %}🫘
+                                            {% elif pred.crop_name == 'Pigeon Pea' %}🫘
+                                            {% elif pred.crop_name == 'Banana' %}🍌
+                                            {% elif pred.crop_name == 'Mango' %}🥭
+                                            {% elif pred.crop_name == 'Coconut' %}🥥
+                                            {% elif pred.crop_name == 'Coffee' %}☕
+                                            {% elif pred.crop_name == 'Jute' %}🌿
+                                            {% else %}🌱
+                                            {% endif %}
+                                        </span>
+                                        {{ pred.crop_name }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success-subtle text-success fw-bold">{{ "%.1f"|format(pred.confidence) }}%</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <a href="{{ url_for('download_pdf', prediction_id=pred.id) }}" class="btn btn-sm btn-outline-success" title="Download Report PDF" target="_blank">
+                                            <i class="fa-solid fa-file-pdf"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-record" data-id="{{ pred.id }}" title="Delete Log Entry">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr class="no-records-row">
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-box-open mb-3" style="font-size: 3rem;"></i>
+                                    <h5>No predictions found in history</h5>
+                                    <p class="small">Make a crop recommendation on the homepage to record entries here.</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+Flask==3.0.3
+pandas==2.2.2
+scikit-learn==1.5.0
+numpy==1.26.4
+reportlab==4.2.0
+matplotlib==3.9.0
+seaborn==0.13.2
+pypdf==4.2.0

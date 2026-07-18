@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}AgriPredict AI - Contact Developer{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary"><i class="fa-solid fa-envelope me-2"></i> Contact & Technical Support</h2>
+        <p class="text-muted">Reach out to our agricultural engineering team for API integration queries, model clarifications, or collaboration requests.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Contact Info Cards -->
+    <div class="col-md-5">
+        <div class="card p-4 mb-4">
+            <h4 class="text-success mb-4 fw-bold"><i class="fa-solid fa-address-book me-2"></i> Support Channels</h4>
+            
+            <div class="d-flex align-items-start mb-4">
+                <div class="text-success me-3" style="font-size: 1.5rem; width: 40px; text-align: center;">
+                    <i class="fa-solid fa-square-envelope"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1 text-primary fw-bold">Email Inquiries</h6>
+                    <p class="mb-0 small text-muted">chandukamireddy9573@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-4">
+                <div class="text-success me-3" style="font-size: 1.5rem; width: 40px; text-align: center;">
+                    <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1 text-primary fw-bold">Support Line</h6>
+                    <p class="mb-0 small text-muted">9573551307</p>
+                    <p class="mb-0 small text-muted">Mon - Sat: 9:00 AM - 6:00 PM IST</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+                <div class="text-success me-3" style="font-size: 1.5rem; width: 40px; text-align: center;">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1 text-primary fw-bold">Research Laboratory</h6>
+                    <p class="mb-0 small text-muted">AgriPredict AI Research Lab</p>
+                    <p class="mb-0 small text-muted">Tirupati, Amaravathi City</p>
+                    <p class="mb-0 small text-muted">Andhra pradesh, 500081, India</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4 bg-success-subtle border-0">
+            <h5 class="text-success mb-2 fw-bold"><i class="fa-solid fa-user-shield me-2"></i> Data Integrity Guarantee</h5>
+            <p class="small text-muted mb-0">We guarantee that feedback records and uploaded soil parameter reports are processed securely. Your crop recommendation logs are stored in a local SQLite databank and never shared with third parties.</p>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h4 class="text-success mb-3 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i> Feedback & Inquiry Form</h4>
+            <p class="small text-muted mb-4">Submit comments, feature proposals, or report model bugs below. All inputs are logged securely into our feedback database.</p>
+            
+            <form id="contactForm" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="contactName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="contactName" placeholder="Enter your name" required>
+                        <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="contactEmail" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="contactEmail" placeholder="e.g. name@example.com" required>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="col-12">
+                        <label for="contactSubject" class="form-label">Subject Category</label>
+                        <select class="form-select" id="contactSubject" required>
+                            <option value="" disabled selected>Select category...</option>
+                            <option value="model">ML Model Accuracies</option>
+                            <option value="soil">Agronomic Suggestions</option>
+                            <option value="integration">Weather/OCR API integrations</option>
+                            <option value="feedback">General Feedback</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a subject.</div>
+                    </div>
+                    <div class="col-12">
+                        <label for="contactMessage" class="form-label">Message Details</label>
+                        <textarea class="form-control" id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+                        <div class="invalid-feedback">Please enter a message.</div>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-paper-plane me-2"></i> Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

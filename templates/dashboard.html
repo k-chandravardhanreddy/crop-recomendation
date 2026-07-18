@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}AgriPredict AI - System Analytics & Crop Directory{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary"><i class="fa-solid fa-chart-pie me-2"></i> System Analytics & Crop Insights</h2>
+        <p class="text-muted">Review model validation benchmarks, daily prediction counts, and explore the agronomic crop reference directory.</p>
+    </div>
+</div>
+
+<!-- Primary Dashboard Indicators -->
+<div class="row g-3 mb-4">
+    <!-- Total predictions -->
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card metric-card p-3 text-center h-100">
+            <h6 class="text-muted text-uppercase mb-1 small" style="font-size:0.75rem;">Total Queries</h6>
+            <h3 class="mb-0 text-primary fw-bold">{{ stats.total_predictions }}</h3>
+            <small class="text-muted small mt-1">all-time logs</small>
+        </div>
+    </div>
+    <!-- Today's predictions -->
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card metric-card p-3 text-center h-100">
+            <h6 class="text-muted text-uppercase mb-1 small" style="font-size:0.75rem;">Today's Queries</h6>
+            <h3 class="mb-0 text-success fw-bold">{{ stats.today_predictions }}</h3>
+            <small class="text-muted small mt-1">last 24 hours</small>
+        </div>
+    </div>
+    <!-- Simulated users -->
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card metric-card p-3 text-center h-100">
+            <h6 class="text-muted text-uppercase mb-1 small" style="font-size:0.75rem;">Total Users</h6>
+            <h3 class="mb-0 text-primary fw-bold">{{ stats.total_users }}</h3>
+            <small class="text-muted small mt-1">distinct profiles</small>
+        </div>
+    </div>
+    <!-- Top Recommended Crop -->
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card metric-card p-3 text-center h-100">
+            <h6 class="text-muted text-uppercase mb-1 small" style="font-size:0.75rem;">Top Crop</h6>
+            <h3 class="mb-0 text-primary fw-bold text-truncate" style="font-size:1.15rem; line-height:2rem;">{{ stats.top_crop }}</h3>
+            <small class="text-muted small mt-1">mode classification</small>
+        </div>
+    </div>
+    <!-- Model Accuracy -->
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card metric-card p-3 text-center h-100">
+            <h6 class="text-muted text-uppercase mb-1 small" style="font-size:0.75rem;">Model Accuracy</h6>
+            <h3 class="mb-0 text-success fw-bold">{{ stats.model_accuracy }}%</h3>
+            <small class="text-muted small mt-1">F1 validation partition</small>
+        </div>
+    </div>
+    <!-- Yield success rate -->
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card metric-card p-3 text-center h-100">
+            <h6 class="text-muted text-uppercase mb-1 small" style="font-size:0.75rem;">Yield Success</h6>
+            <h3 class="mb-0 text-success fw-bold">{{ stats.success_rate }}%</h3>
+            <small class="text-muted small mt-1">surveyed farmers</small>
+        </div>
+    </div>
+</div>
+
+<!-- Extra Environmental statistics indicators -->
+<div class="row g-3 mb-5">
+    <div class="col-md-6">
+        <div class="card p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <h6 class="text-muted text-uppercase mb-1 small font-weight-bold">System Average Soil pH</h6>
+                <h4 class="mb-0 text-primary">{{ "%.2f"|format(stats.avg_ph) }}</h4>
+            </div>
+            <div class="text-success" style="font-size: 1.8rem;"><i class="fa-solid fa-gauge-high"></i></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <h6 class="text-muted text-uppercase mb-1 small font-weight-bold">System Average Rainfall</h6>
+                <h4 class="mb-0 text-primary">{{ "%.1f"|format(stats.avg_rain) }} mm</h4>
+            </div>
+            <div class="text-success" style="font-size: 1.8rem;"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5 class="mb-4 text-secondary"><i class="fa-solid fa-chart-simple me-2"></i> Distribution of Recommendations</h5>
+            <div style="position: relative; height: 300px;">
+                <canvas id="cropChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5 class="mb-4 text-secondary"><i class="fa-solid fa-chart-radar me-2"></i> Avg Soil Nutrient (N-P-K) Levels</h5>
+            <div style="position: relative; height: 300px;">
+                <canvas id="nutrientsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Crop Information Directory -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h3 class="text-primary border-bottom pb-2 mb-3"><i class="fa-solid fa-book-open-reader me-2"></i> Agronomic Crop Database</h3>
+        <p class="text-muted">Explore soil parameters, state distributions, market pricing, and diseases for all 19 crops.</p>
+        
+        <!-- Search Input -->
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="cropSearchInput" class="form-control search-input form-control-lg" placeholder="Search crops by name, soil requirements, suitable states, or pricing...">
+        </div>
+    </div>
+</div>
+
+<!-- Crop Cards Grid -->
+<div class="row g-4" id="cropDatabaseGrid">
+    {% for key, crop in crop_db.items() %}
+    <div class="col-md-6 col-lg-4 crop-item-card-wrapper" data-crop-name="{{ crop.name|lower }}" data-season="{{ crop.best_season|lower }}" data-soil="{{ crop.suitable_soil|lower }}">
+        <div class="card crop-detail-card h-100">
+            <div class="card-header bg-success-subtle d-flex justify-content-between align-items-center py-3">
+                <div>
+                    <h5 class="mb-0 text-success">{{ crop.name }}</h5>
+                    <small class="text-muted font-italic">{{ crop.scientific_name }}</small>
+                </div>
+                <span style="font-size: 2.2rem;">
+                    {% if crop.name == 'Rice' %}🌾
+                    {% elif crop.name == 'Wheat' %}🌾
+                    {% elif crop.name == 'Maize' %}🌽
+                    {% elif crop.name == 'Cotton' %}☁️
+                    {% elif crop.name == 'Sugarcane' %}🎋
+                    {% elif crop.name == 'Groundnut' %}🥜
+                    {% elif crop.name == 'Tomato' %}🍅
+                    {% elif crop.name == 'Potato' %}🥔
+                    {% elif crop.name == 'Onion' %}🧅
+                    {% elif crop.name == 'Soybean' %}🌱
+                    {% elif crop.name == 'Chickpea' %}🫘
+                    {% elif crop.name == 'Black Gram' %}🫘
+                    {% elif crop.name == 'Green Gram' %}🫘
+                    {% elif crop.name == 'Pigeon Pea' %}🫘
+                    {% elif crop.name == 'Banana' %}🍌
+                    {% elif crop.name == 'Mango' %}🥭
+                    {% elif crop.name == 'Coconut' %}🥥
+                    {% elif crop.name == 'Coffee' %}☕
+                    {% elif crop.name == 'Jute' %}🌿
+                    {% else %}🌱
+                    {% endif %}
+                </span>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                    <p class="card-text small text-muted mb-3">{{ crop.description }}</p>
+                    <div class="mb-3">
+                        <span class="crop-detail-tag">Season: {{ crop.best_season }}</span>
+                        <span class="crop-detail-tag">Soil: {{ crop.suitable_soil }}</span>
+                        <span class="crop-detail-tag">Water: {{ crop.water_requirement }}</span>
+                    </div>
+                </div>
+                
+                <div class="accordion accordion-flush" id="accordion_{{ key }}">
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed px-0 py-2 bg-transparent text-primary fw-semibold" style="box-shadow:none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapse_{{ key }}">
+                                View Crop Specifications
+                            </button>
+                        </h2>
+                        <div id="collapse_{{ key }}" class="accordion-collapse collapse" data-bs-parent="#accordion_{{ key }}">
+                            <div class="accordion-body px-0 small text-muted">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-1"><strong>States (India):</strong> {{ crop.suitable_states }}</li>
+                                    <li class="mb-1"><strong>Market Price:</strong> {{ crop.market_price }}</li>
+                                    <li class="mb-1"><strong>Market Demand:</strong> {{ crop.market_demand }}</li>
+                                    <li class="mb-1"><strong>Duration:</strong> {{ crop.crop_duration }}</li>
+                                    <li class="mb-1"><strong>Seed Rate:</strong> {{ crop.seed_rate }}</li>
+                                    <li class="mb-1"><strong>pH Range:</strong> {{ crop.ph_range }}</li>
+                                    <li class="mb-1"><strong>Government Scheme:</strong> {{ crop.government_schemes }}</li>
+                                    <li class="mb-1"><strong>Diseases:</strong> {{ crop.common_diseases }}</li>
+                                    <li><strong>Prevention:</strong> {{ crop.prevention_tips }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Back to Recommendation Form Button at the bottom of Dashboard -->
+<div class="row mt-5 mb-4">
+    <div class="col-12 text-center">
+        <a href="/app" class="btn btn-success btn-lg px-5 py-3 shadow" style="border-radius: 12px; font-weight: 700; font-size: 1.1rem; background-color: #1b5e20; border: none;">
+            <i class="fa-solid fa-arrow-left me-2"></i> Back to Recommendation Form
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('cropSearchInput');
+        const cards = document.querySelectorAll('.crop-item-card-wrapper');
+        
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const query = this.value.toLowerCase();
+                cards.forEach(card => {
+                    const name = card.dataset.cropName;
+                    const season = card.dataset.season;
+                    const soil = card.dataset.soil;
+                    const cardContent = card.innerText.toLowerCase();
+                    
+                    if (name.includes(query) || season.includes(query) || soil.includes(query) || cardContent.includes(query)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function getChartColors(isDark) {
+            return {
+                text: isDark ? '#e2ede4' : '#2e3d30',
+                grid: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)',
+                datasets: [
+                    'rgba(46, 125, 50, 0.7)',
+                    'rgba(76, 175, 80, 0.7)',
+                    'rgba(129, 199, 132, 0.7)',
+                    'rgba(200, 230, 201, 0.7)',
+                    'rgba(27, 94, 32, 0.7)'
+                ],
+                border: isDark ? '#121612' : '#ffffff'
+            };
+        }
+
+        const isDark = document.body.classList.contains('dark-theme');
+        let themeColors = getChartColors(isDark);
+
+        const cropStats = {{ stats.crop_counts|tojson }};
+        const cropLabels = Object.keys(cropStats);
+        const cropValues = Object.values(cropStats);
+
+        const cropCtx = document.getElementById('cropChart').getContext('2d');
+        const cropChartInstance = new Chart(cropCtx, {
+            type: 'doughnut',
+            data: {
+                labels: cropLabels.length > 0 ? cropLabels : ['No Data'],
+                datasets: [{
+                    data: cropValues.length > 0 ? cropValues : [1],
+                    backgroundColor: cropLabels.length > 0 ? themeColors.datasets : ['rgba(128, 128, 128, 0.2)'],
+                    borderColor: themeColors.border,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: themeColors.text,
+                            font: { family: 'Inter' }
+                        }
+                    }
+                }
+            }
+        });
+
+        const nutrientStats = {{ stats.avg_nutrients|tojson }};
+        const nutrientLabels = ['Nitrogen (N)', 'Phosphorus (P)', 'Potassium (K)'];
+        const nutrientValues = [nutrientStats.N, nutrientStats.P, nutrientStats.K];
+
+        const nutrientsCtx = document.getElementById('nutrientsChart').getContext('2d');
+        const nutrientsChartInstance = new Chart(nutrientsCtx, {
+            type: 'bar',
+            data: {
+                labels: nutrientLabels,
+                datasets: [{
+                    label: 'Global Average (mg/kg)',
+                    data: nutrientValues,
+                    backgroundColor: 'rgba(76, 175, 80, 0.6)',
+                    borderColor: '#4caf50',
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: themeColors.text,
+                            font: { family: 'Inter' }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: themeColors.grid },
+                        ticks: {
+                            color: themeColors.text,
+                            font: { family: 'Inter' }
+                        }
+                    },
+                    y: {
+                        grid: { color: themeColors.grid },
+                        ticks: {
+                            color: themeColors.text,
+                            font: { family: 'Inter' }
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        window.updateChartsTheme = function(isDarkTheme) {
+            const colors = getChartColors(isDarkTheme);
+            cropChartInstance.options.plugins.legend.labels.color = colors.text;
+            if (cropLabels.length > 0) {
+                cropChartInstance.data.datasets[0].borderColor = colors.border;
+            }
+            cropChartInstance.update();
+
+            nutrientsChartInstance.options.plugins.legend.labels.color = colors.text;
+            nutrientsChartInstance.options.scales.x.grid.color = colors.grid;
+            nutrientsChartInstance.options.scales.x.ticks.color = colors.text;
+            nutrientsChartInstance.options.scales.y.grid.color = colors.grid;
+            nutrientsChartInstance.options.scales.y.ticks.color = colors.text;
+            nutrientsChartInstance.update();
+        };
+    });
+</script>
+{% endblock %}

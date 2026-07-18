@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}Admin — User Data & Enquiries{% endblock %}
+{% block content %}
+
+<style>
+    .admin-header {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        color: #fff;
+        border-radius: 16px;
+        padding: 28px 32px;
+        margin-bottom: 30px;
+    }
+    .admin-header h2 { font-weight: 800; font-size: 1.8rem; margin: 0; }
+    .admin-header p  { opacity: 0.85; margin: 4px 0 0; font-size: 0.95rem; }
+
+    .stat-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 22px 24px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        border-left: 5px solid #2e7d32;
+        margin-bottom: 20px;
+    }
+    .stat-card .num  { font-size: 2.4rem; font-weight: 800; color: #1b5e20; line-height: 1; }
+    .stat-card .lbl  { color: #888; font-size: 0.88rem; margin-top: 4px; }
+
+    .section-title {
+        font-weight: 700; font-size: 1.2rem;
+        color: #1b5e20; margin-bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+    }
+
+    .data-table {
+        width: 100%; border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+    .data-table th {
+        background: #e8f5e9;
+        color: #1b5e20;
+        font-weight: 700;
+        padding: 11px 14px;
+        text-align: left;
+        border-bottom: 2px solid #c8e6c9;
+    }
+    .data-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #444;
+        vertical-align: middle;
+    }
+    .data-table tr:hover td { background: #f9fff9; }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .badge-lang {
+        background: #e8f5e9; color: #1b5e20;
+        padding: 3px 10px; border-radius: 20px;
+        font-size: 0.78rem; font-weight: 600;
+    }
+    .badge-subject {
+        padding: 3px 10px; border-radius: 20px;
+        font-size: 0.78rem; font-weight: 600;
+    }
+    .badge-onboarding { background: #e3f2fd; color: #1565c0; }
+    .badge-feedback    { background: #fff3e0; color: #e65100; }
+    .badge-other       { background: #f3e5f5; color: #6a1b9a; }
+
+    .table-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+    .table-card-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex; align-items: center;
+        justify-content: space-between;
+    }
+    .table-scroll { overflow-x: auto; }
+
+    .export-btn {
+        background: #1b5e20; color: #fff;
+        border: none; border-radius: 8px;
+        padding: 7px 16px; font-size: 0.85rem;
+        font-weight: 600; cursor: pointer;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: background 0.2s;
+    }
+    .export-btn:hover { background: #2e7d32; color: #fff; }
+</style>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <h2><i class="fa-solid fa-shield-halved me-2"></i>Admin Panel</h2>
+    <p>View all registered users, enquiries, and feedback in one place.</p>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="num">{{ users | length }}</div>
+            <div class="lbl"><i class="fa-solid fa-users me-1"></i> Total Users</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card" style="border-left-color:#1565c0;">
+            <div class="num" style="color:#1565c0;">{{ feedback | length }}</div>
+            <div class="lbl"><i class="fa-solid fa-inbox me-1"></i> Enquiries</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card" style="border-left-color:#e65100;">
+            <div class="num" style="color:#e65100;">
+                {{ feedback | selectattr('subject','equalto','onboarding') | list | length }}
+            </div>
+            <div class="lbl"><i class="fa-solid fa-user-plus me-1"></i> Onboardings</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card" style="border-left-color:#6a1b9a;">
+            <div class="num" style="color:#6a1b9a;">
+                {{ feedback | rejectattr('subject','equalto','onboarding') | list | length }}
+            </div>
+            <div class="lbl"><i class="fa-solid fa-comment me-1"></i> Feedback</div>
+        </div>
+    </div>
+</div>
+
+<!-- Registered Users Table -->
+<div class="table-card">
+    <div class="table-card-header">
+        <div class="section-title mb-0">
+            <i class="fa-solid fa-users"></i> Registered Users
+        </div>
+        <a href="/export-users-csv" class="export-btn">
+            <i class="fa-solid fa-download"></i> Export CSV
+        </a>
+    </div>
+    <div class="table-scroll">
+        {% if users %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Phone</th>
+                    <th>Language</th>
+                    <th>Registered At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u['id'] }}</td>
+                    <td><i class="fa-solid fa-user-circle text-success me-1"></i> {{ u['name'] }}</td>
+                    <td>{{ u['age'] }}</td>
+                    <td><i class="fa-solid fa-phone text-muted me-1"></i> {{ u['phone'] }}</td>
+                    <td><span class="badge-lang">{{ u['language'] }}</span></td>
+                    <td><i class="fa-regular fa-clock text-muted me-1"></i> {{ u['timestamp'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="fa-solid fa-users-slash fa-2x mb-3"></i>
+            <p>No users registered yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Enquiries / Feedback Table -->
+<div class="table-card">
+    <div class="table-card-header">
+        <div class="section-title mb-0">
+            <i class="fa-solid fa-inbox"></i> Enquiries & Feedback
+        </div>
+        <a href="/export-csv" class="export-btn">
+            <i class="fa-solid fa-download"></i> Export CSV
+        </a>
+    </div>
+    <div class="table-scroll">
+        {% if feedback %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email / Phone</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in feedback %}
+                <tr>
+                    <td>{{ f['id'] }}</td>
+                    <td><i class="fa-solid fa-user-circle text-primary me-1"></i> {{ f['name'] }}</td>
+                    <td>{{ f['email'] }}</td>
+                    <td>
+                        {% if f['subject'] == 'onboarding' %}
+                            <span class="badge-subject badge-onboarding">Onboarding</span>
+                        {% elif f['subject'] == 'feedback' %}
+                            <span class="badge-subject badge-feedback">Feedback</span>
+                        {% else %}
+                            <span class="badge-subject badge-other">{{ f['subject'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        {{ f['message'] }}
+                    </td>
+                    <td><i class="fa-regular fa-clock text-muted me-1"></i> {{ f['timestamp'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="fa-solid fa-inbox fa-2x mb-3"></i>
+            <p>No enquiries or feedback yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Reports Folder Notice -->
+<div class="alert alert-success d-flex align-items-start gap-3 rounded-3" style="border-left: 5px solid #2e7d32;">
+    <i class="fa-solid fa-folder-open fa-xl mt-1"></i>
+    <div>
+        <strong>Reports Folder</strong><br>
+        All user registrations are also auto-saved as files inside your project:<br>
+        <code>c:\braino vision\crop-recommendation\reports\users.csv</code><br>
+        <code>c:\braino vision\crop-recommendation\reports\enquiries.txt</code>
+    </div>
+</div>
+
+{% endblock %}

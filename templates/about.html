@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}AgriPredict AI - About Project Science{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary"><i class="fa-solid fa-circle-info me-2"></i> About AgriPredict AI</h2>
+        <p class="text-muted">Explore the database profiles, system architecture, and mathematical algorithms driving our crop recommendation engine.</p>
+    </div>
+</div>
+
+<!-- Mission Statement -->
+<div class="row g-4 mb-5">
+    <div class="col-md-7">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3 fw-bold"><i class="fa-solid fa-seedling me-2"></i> Agricultural Mission</h4>
+            <p>Traditional farming methodologies are undergoing massive disruptions due to irregular weather patterns and soil depletion. Uninformed cropping choices lead to poor nutrient management, low yields, and economic hardships for farmers.</p>
+            <p class="mb-0"><strong>AgriPredict AI</strong> bridges the gap between complex agricultural science and local farming. By integrating real-time regional weather data, PDF report parsing capabilities, and multi-variable classification models, our system matches soil nutrient chemistry (N-P-K) and climatic thresholds to the ideal crop type, securing crop success rates and optimizing land productivity.</p>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-4 h-100 bg-success-subtle border-0 text-center d-flex flex-column justify-content-center align-items-center">
+            <i class="fa-solid fa-brain text-success mb-4" style="font-size: 4rem;"></i>
+            <h5 class="text-success fw-bold">Enterprise Precision Platform</h5>
+            <p class="text-muted small mb-0">Engineered to process soil reports, retrieve live local temperatures/humidities, map government schemes, and return structural PDF recommendations.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Workflow Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card p-4">
+            <h4 class="text-success mb-4 text-center fw-bold"><i class="fa-solid fa-code-branch me-2"></i> Complete System Workflow</h4>
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <span class="badge bg-success mb-3" style="width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;">1</span>
+                        <h6>Soil Analysis</h6>
+                        <p class="small text-muted mb-0">User inputs soil metrics manually or uploads a PDF lab report which is parsed using <code>pypdf</code> OCR.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <span class="badge bg-success mb-3" style="width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;">2</span>
+                        <h6>Live Weather</h6>
+                        <p class="small text-muted mb-0">City location is geocoded and real-time temperatures/precipitations are fetched from the Open-Meteo API.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <span class="badge bg-success mb-3" style="width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;">3</span>
+                        <h6>ML Classification</h6>
+                        <p class="small text-muted mb-0">Values are normalized via <code>StandardScaler</code> and classified using a 91% accurate <strong>Random Forest model</strong>.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <span class="badge bg-success mb-3" style="width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;">4</span>
+                        <h6>Logs & PDF</h6>
+                        <p class="small text-muted mb-0">Prediction is saved to SQLite, local market rates are calculated, and a PDF certificate is compiled via <code>ReportLab</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ML Algorithm & Dataset -->
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3 fw-bold"><i class="fa-solid fa-microchip me-2"></i> Machine Learning Engine</h4>
+            <p>The system utilizes a <strong>Random Forest Classifier</strong>, an ensemble learning method that constructs 100 independent decision trees during training. It runs features through random tree subsets and outputs the consensus mode classification.</p>
+            
+            <h5 class="text-secondary mt-4 mb-2 small fw-bold">TRAINING DATASET SPECIFICATIONS</h5>
+            <p class="small text-muted">A balanced crop dataset comprising **2,850 rows** (150 samples per crop) across **19 classes**. Features represent critical parameters:</p>
+            <ul class="list-group list-group-flush mb-0 small">
+                <li class="list-group-item bg-transparent py-1"><strong>N-P-K:</strong> Soil chemical Nitrogen, Phosphorus, and Potassium values (mg/kg).</li>
+                <li class="list-group-item bg-transparent py-1"><strong>Temperature & Humidity:</strong> Regional climate parameters determining transpiration rates.</li>
+                <li class="list-group-item bg-transparent py-1"><strong>pH:</strong> Soil acidity governing plant nutrient absorption efficiency.</li>
+                <li class="list-group-item bg-transparent py-1"><strong>Rainfall:</strong> Seasonal moisture absorption benchmark (mm).</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3 fw-bold"><i class="fa-solid fa-chart-line me-2"></i> Model Validation Matrix</h4>
+            <p class="small text-muted mb-3">Below is the confusion matrix generated from our test partition split. The model achieves a **91.05%** validation accuracy score across all 19 crop types.</p>
+            <div class="text-center">
+                <img src="/static/images/confusion_matrix.png" alt="Model Confusion Matrix" class="img-fluid border rounded" style="max-height: 250px; object-fit: contain;" onerror="this.src='https://placehold.co/600x500/2e7d32/ffffff?text=Matrix+Loading...'">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technology Stack & Future Improvements -->
+<div class="row g-4">
+    <!-- Tech Stack -->
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3 fw-bold"><i class="fa-solid fa-layer-group me-2"></i> Technology Stack</h4>
+            <div class="row g-3 small">
+                <div class="col-6">
+                    <h6 class="text-primary mb-1">Backend Core</h6>
+                    <span class="text-muted">Python 3.12, Flask 3.0</span>
+                </div>
+                <div class="col-6">
+                    <h6 class="text-primary mb-1">Machine Learning</h6>
+                    <span class="text-muted">Scikit-Learn, Pandas, NumPy</span>
+                </div>
+                <div class="col-6">
+                    <h6 class="text-primary mb-1">OCR Parser</h6>
+                    <span class="text-muted">pypdf (Text extractor)</span>
+                </div>
+                <div class="col-6">
+                    <h6 class="text-primary mb-1">Weather Sync</h6>
+                    <span class="text-muted">Open-Meteo REST API</span>
+                </div>
+                <div class="col-6">
+                    <h6 class="text-primary mb-1">Database & PDF</h6>
+                    <span class="text-muted">SQLite3, ReportLab PDF</span>
+                </div>
+                <div class="col-6">
+                    <h6 class="text-primary mb-1">Frontend Design</h6>
+                    <span class="text-muted">Bootstrap 5, CSS Variables</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Future Enhancements -->
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3 fw-bold"><i class="fa-solid fa-forward me-2"></i> Future Enhancements</h4>
+            <ul class="ps-3 mb-0 small text-muted">
+                <li class="mb-2"><strong>IoT Hardware Integration:</strong> Directly sync real-time soil NPK and moisture sensor readings from physical fields via MQTT protocols.</li>
+                <li class="mb-2"><strong>Computer Vision Disease Identification:</strong> Allow uploading plant leaf images to diagnose pests and viral diseases using Convolutional Neural Networks (CNNs).</li>
+                <li class="mb-2"><strong>Live Mandi Market Scrapers:</strong> Scrape government e-NAM portals to display dynamic, real-time localized mandi wholesale prices for recommended crops.</li>
+                <li><strong>Fertilizer Recommendation Upgrades:</strong> Offer targeted, compound fertilizer combinations based on calculated deficiency percentages.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

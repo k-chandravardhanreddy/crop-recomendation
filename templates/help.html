@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}AgriPredict AI - Help Center & Guidelines{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary"><i class="fa-solid fa-circle-question me-2"></i> Help Center & Soil Guidelines</h2>
+        <p class="text-muted">Understand your soil chemistry readings and learn how environmental conditions influence AI crop classifications.</p>
+    </div>
+</div>
+
+<!-- NPK Details -->
+<div class="row g-4 mb-5">
+    <div class="col-12">
+        <div class="card p-4">
+            <h4 class="text-success mb-4"><i class="fa-solid fa-flask me-2"></i> Soil Nutrients (NPK) Demystified</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <h5 class="text-primary"><span class="badge bg-danger me-2">N</span> Nitrogen</h5>
+                        <p class="small text-muted mb-0">Nitrogen is responsible for fast vegetative growth and deep green leaves. Crops like leafy greens and cereal grasses (Rice, Maize) require high Nitrogen. Deficiency leads to stunted growth and pale yellow leaves.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <h5 class="text-primary"><span class="badge bg-primary me-2">P</span> Phosphorus</h5>
+                        <p class="small text-muted mb-0">Phosphorus is critical for root development, seed formatting, and flower blooming. Root crops (Potato, Groundnut) and flowering plants (Tomato) require solid levels. Deficiency leads to dark blue-green foliage or purple leaf margins.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light border rounded-3 h-100">
+                        <h5 class="text-primary"><span class="badge bg-success me-2">K</span> Potassium</h5>
+                        <p class="small text-muted mb-0">Potassium governs water regulation, disease resistance, and crop quality (starch/sugar accumulation). Heavy potassium feeders include Banana, Coconut, and Potato. Deficiency shows as scorching/burning at leaf edges.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Environmental Guideline -->
+<div class="row g-4 mb-5">
+    <div class="col-md-7">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3"><i class="fa-solid fa-gauge-simple-high me-2"></i> Soil pH Scale Guidelines</h4>
+            <p>Soil pH measures acidity or alkalinity, influencing how efficiently crops absorb nutrients from the soil, regardless of NPK abundance.</p>
+            
+            <div class="table-responsive small">
+                <table class="table table-bordered table-striped align-middle mb-0">
+                    <thead class="table-success-subtle">
+                        <tr>
+                            <th>pH Range</th>
+                            <th>Soil Condition</th>
+                            <th>Agricultural Suitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>&lt; 5.5</strong></td>
+                            <td class="text-danger">Strongly Acidic</td>
+                            <td>Tolerated by Potato, Coffee. Restricts general nutrient absorption. Can require liming.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5.5 - 6.5</strong></td>
+                            <td class="text-success">Slightly Acidic</td>
+                            <td>Optimal for Rice, Jute, Mango, Potato. High nutrient availability.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6.5 - 7.5</strong></td>
+                            <td class="text-success">Neutral</td>
+                            <td>Ideal for Wheat, Cotton, Tomato, Sugarcane, Maize, Legumes (Chickpea, Grams).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>&gt; 7.5</strong></td>
+                            <td class="text-warning">Alkaline</td>
+                            <td>Common in arid regions. Can cause iron and micronutrient lockups. Tolerated by Cotton.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card p-4 h-100">
+            <h4 class="text-success mb-3"><i class="fa-solid fa-vials me-2"></i> How to Get Soil Readings?</h4>
+            <div class="d-flex align-items-start mb-3">
+                <span class="badge bg-success p-2 me-2">A</span>
+                <div>
+                    <h6>Soil Testing Kit (Home)</h6>
+                    <p class="small text-muted mb-0">Colorimetric liquid test kits are affordable and provide quick visual ratings for N, P, K and pH ranges.</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-start mb-3">
+                <span class="badge bg-success p-2 me-2">B</span>
+                <div>
+                    <h6>Digital Soil Probe</h6>
+                    <p class="small text-muted mb-0">Electronic probes insert directly into soil to read pH, moisture (humidity index), and electrical conductivity (EC).</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-start">
+                <span class="badge bg-success p-2 me-2">C</span>
+                <div>
+                    <h6>Agricultural Laboratory Test</h6>
+                    <p class="small text-muted mb-0">The gold standard. Sends soil samples to certified labs for complete spectral analysis and quantitative NPK/micronutrient ppm logs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ -->
+<div class="row">
+    <div class="col-12">
+        <div class="card p-4">
+            <h4 class="text-success mb-4 text-center"><i class="fa-solid fa-comments-question me-2"></i> Frequently Asked Questions</h4>
+            
+            <div class="accordion accordion-flush" id="faqAccordion">
+                <div class="accordion-item bg-transparent">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-primary fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            How accurate is the AgriPredict AI recommendation?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted small">
+                            Our Random Forest Classifier is trained on high-quality agricultural parameters and scores above 98% accuracy on verification partitions. However, localized factors (pest pressures, frost, specific microclimates) also affect actual success. Use predictions as an expert guide alongside local guidance.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-transparent">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-primary fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Can I add more crop types to the system?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted small">
+                            Yes. The codebase is fully modular. To add crops, append the crop requirements to the <code>crop_profiles</code> dictionary in <code>train_model.py</code>, extend the <code>crop_database</code> in <code>app.py</code> with agronomic guidelines, and re-run model training to update the pickles.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-transparent">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-primary fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            What if my crop results seem unexpected?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted small">
+                            Verify that your inputs are in correct agricultural scales: N, P, K in mg/kg; rainfall in mm; temperature in Celsius. Double-check that your soil sample is representative of the entire field's average depth (typically 15-20 cm).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

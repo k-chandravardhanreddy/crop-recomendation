@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Recommendation System</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1b5e20">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #1a5c1a;
+        }
+
+        /* ── TOP HERO SECTION ── */
+        .hero {
+            width: 100%;
+            max-width: 480px;
+            min-height: 230px;
+            background:
+                linear-gradient(180deg, rgba(135,200,255,0.55) 0%, rgba(200,240,150,0.25) 60%, transparent 100%),
+                url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=800&auto=format&fit=crop') center top / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 44px;
+            position: relative;
+        }
+
+        /* top-right leaf */
+        .leaf-tr {
+            position: absolute;
+            top: 10px; right: 8px;
+            font-size: 3rem;
+            opacity: 0.85;
+            transform: scaleX(-1) rotate(-20deg);
+            pointer-events: none;
+        }
+
+        /* logo circle */
+        .logo-circle {
+            width: 96px; height: 96px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid #2e7d32;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            margin-bottom: 12px;
+        }
+        .logo-circle svg { width: 62px; height: 62px; }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.4rem; font-weight: 900;
+            color: #1a4d1a;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+            line-height: 1;
+        }
+        .hero p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem; font-weight: 600;
+            color: #2e5c14; margin-top: 4px;
+        }
+
+        /* ── WHITE CARD ── */
+        .reg-card {
+            width: 100%; max-width: 480px;
+            background: #fff;
+            border-radius: 24px 24px 0 0;
+            padding: 28px 24px 16px;
+            flex: 1;
+            box-shadow: 0 -6px 28px rgba(0,0,0,0.12);
+        }
+
+        .reg-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.65rem; font-weight: 800;
+            color: #2e7d32; text-align: center;
+            margin-bottom: 2px;
+        }
+        .reg-card .sub {
+            text-align: center; color: #999;
+            font-size: 0.88rem; margin-bottom: 22px;
+        }
+
+        /* field label */
+        .f-label {
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 600; font-size: 0.92rem;
+            color: #444; margin-bottom: 6px;
+        }
+        .f-label i { color: #2e7d32; font-size: 0.95rem; width: 18px; }
+
+        /* inputs */
+        .form-control, .form-select {
+            border: 2px solid #dde8dd;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 0.95rem; font-weight: 500;
+            color: #333; background: #fafffe;
+            width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control::placeholder { color: #bbb; }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46,125,50,0.13);
+        }
+        .form-control.err, .form-select.err { border-color: #e53935; }
+        .err-msg { color: #e53935; font-size: 0.78rem; margin-top: 4px; display: none; }
+        .show-err { display: block; }
+
+        /* continue button */
+        .btn-cont {
+            width: 100%; margin-top: 8px;
+            background: #1b5e20; color: #fff;
+            border: none; border-radius: 13px;
+            padding: 14px 20px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem; font-weight: 700;
+            display: flex; align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(27,94,32,0.3);
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-cont:hover  { background: #2e7d32; }
+        .btn-cont:active { transform: scale(0.98); }
+        .btn-cont .arrow {
+            width: 34px; height: 34px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ── BOTTOM GREEN BAR ── */
+        .bottom-bar {
+            width: 100%; max-width: 480px;
+            background: linear-gradient(180deg, #2e7d32 0%, #1a5c1a 100%);
+            min-height: 86px;
+            position: relative; overflow: hidden;
+        }
+        .bottom-bar svg {
+            position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+        .leaf-bl {
+            position: absolute; left: 8px; bottom: 8px;
+            font-size: 2.6rem; z-index: 2;
+            pointer-events: none;
+        }
+        .tractor {
+            position: absolute; right: 14px; bottom: 8px;
+            z-index: 2;
+            animation: bounce 3.5s ease-in-out infinite;
+        }
+        .tractor i { font-size: 2.8rem; color: #2e7d32; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
+        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+        /* ── OVERLAY ── */
+        #overlay {
+            position: fixed; inset: 0;
+            background: linear-gradient(160deg,#e8f5e9,#f1f8e9);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 9999;
+        }
+        #overlay .ol-logo {
+            width: 76px; height: 76px; border-radius: 50%;
+            border: 3px solid #2e7d32; background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(46,125,50,0.18);
+        }
+        #overlay h5 { font-family:'Outfit',sans-serif; color:#1a5c1a; font-weight:800; font-size:1.3rem; }
+        #overlay p  { color:#888; font-size:0.875rem; margin-top:6px; }
+    </style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="overlay">
+    <div class="ol-logo">
+        <svg viewBox="0 0 80 80" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 62 Q40 42 40 28" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M40 50 Q26 44 22 30 Q34 32 40 48" fill="#4caf50"/>
+            <path d="M40 42 Q54 36 58 22 Q46 26 40 40" fill="#66bb6a"/>
+            <path d="M40 28 Q36 18 40 10 Q44 18 40 28" fill="#81c784"/>
+        </svg>
+    </div>
+    <h5>Smart Crop System</h5>
+    <p id="ol-msg">Loading...</p>
+</div>
+
+<!-- HERO BANNER -->
+<div class="hero">
+    <span class="leaf-tr">🌿</span>
+
+    <div class="logo-circle">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="66" rx="28" ry="7" fill="#a5d6a7" opacity="0.4"/>
+            <path d="M40 62 Q40 42 40 28" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M40 50 Q26 44 22 30 Q34 32 40 48" fill="#43a047"/>
+            <path d="M40 42 Q54 36 58 22 Q46 26 40 40" fill="#66bb6a"/>
+            <path d="M40 28 Q36 18 40 10 Q44 18 40 28" fill="#81c784"/>
+        </svg>
+    </div>
+
+    <h1>Smart Crop</h1>
+    <p>Recommendation System</p>
+</div>
+
+<!-- REGISTRATION CARD -->
+<div class="reg-card">
+    <h2>Welcome!</h2>
+    <p class="sub">Please enter your details to continue</p>
+
+    <form id="regForm" novalidate autocomplete="off">
+
+        <!-- Full Name -->
+        <div class="mb-3">
+            <div class="f-label"><i class="fa-solid fa-user"></i> Full Name</div>
+            <input type="text" id="fName" class="form-control" placeholder="Enter your full name" autocomplete="new-name">
+            <div class="err-msg" id="e-name">Please enter your full name.</div>
+        </div>
+
+        <!-- Age -->
+        <div class="mb-3">
+            <div class="f-label"><i class="fa-solid fa-calendar-days"></i> Age</div>
+            <input type="number" id="fAge" class="form-control" placeholder="Enter your age" min="1" max="120" autocomplete="new-age">
+            <div class="err-msg" id="e-age">Please enter a valid age (1–120).</div>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="mb-3">
+            <div class="f-label"><i class="fa-solid fa-phone"></i> Phone Number</div>
+            <input type="tel" id="fPhone" class="form-control" placeholder="Enter your 10 digit mobile number" maxlength="10" autocomplete="new-phone">
+            <div class="err-msg" id="e-phone">Please enter a valid 10-digit phone number.</div>
+        </div>
+
+        <!-- Language -->
+        <div class="mb-4">
+            <div class="f-label"><i class="fa-solid fa-globe"></i> Language</div>
+            <select id="fLang" class="form-select">
+                <option value="English">English</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Malayalam">Malayalam</option>
+            </select>
+            <div class="err-msg" id="e-lang">Please select a language.</div>
+        </div>
+
+        <!-- Continue — NO Reset button -->
+        <button type="submit" class="btn-cont">
+            <span>Continue</span>
+            <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+    </form>
+</div>
+
+<!-- BOTTOM TRACTOR BAR -->
+<div class="bottom-bar">
+    <svg viewBox="0 0 480 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,55 Q80,20 160,50 Q240,78 320,40 Q400,5 480,45 L480,90 L0,90Z" fill="#388e3c" opacity="0.5"/>
+        <path d="M0,68 Q120,45 240,68 Q360,88 480,62 L480,90 L0,90Z" fill="#2e7d32" opacity="0.7"/>
+        <path d="M0,80 Q240,68 480,78 L480,90 L0,90Z" fill="#1b5e20"/>
+    </svg>
+    <span class="leaf-bl">🌿</span>
+    <div class="tractor"><i class="fa-solid fa-tractor"></i></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+    var overlay = document.getElementById('overlay');
+    var olMsg   = document.getElementById('ol-msg');
+    var form    = document.getElementById('regForm');
+
+    /* ── Check if already registered → skip to app ── */
+    try {
+        if (localStorage.getItem('registered_user')) {
+            olMsg.textContent = 'Welcome back! Opening the app...';
+            window.location.href = '/app';
+            return;
+        }
+    } catch(e) {}
+
+    /* First-time visitor → show form */
+    overlay.style.display = 'none';
+    
+    // Clear inputs programmatically to prevent browser autofill cache
+    try {
+        document.getElementById('fName').value = '';
+        document.getElementById('fAge').value = '';
+        document.getElementById('fPhone').value = '';
+    } catch(e) {}
+
+    /* ── Register service worker ── */
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js').catch(function(){});
+    }
+
+    /* ── Phone: digits only ── */
+    document.getElementById('fPhone').addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    /* ── Submit ── */
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name  = document.getElementById('fName').value.trim();
+        var age   = parseInt(document.getElementById('fAge').value);
+        var phone = document.getElementById('fPhone').value.trim();
+        var lang  = document.getElementById('fLang').value;
+
+        /* clear errors */
+        ['fName','fAge','fPhone','fLang'].forEach(function(id) {
+            document.getElementById(id).classList.remove('err');
+        });
+        ['e-name','e-age','e-phone','e-lang'].forEach(function(id) {
+            document.getElementById(id).classList.remove('show-err');
+        });
+
+        var ok = true;
+
+        if (!name || name.length < 2) {
+            document.getElementById('fName').classList.add('err');
+            document.getElementById('e-name').classList.add('show-err');
+            ok = false;
+        }
+        if (!age || age < 1 || age > 120) {
+            document.getElementById('fAge').classList.add('err');
+            document.getElementById('e-age').classList.add('show-err');
+            ok = false;
+        }
+        if (!/^[0-9]{10}$/.test(phone)) {
+            document.getElementById('fPhone').classList.add('err');
+            document.getElementById('e-phone').classList.add('show-err');
+            ok = false;
+        }
+        if (!lang) {
+            document.getElementById('fLang').classList.add('err');
+            document.getElementById('e-lang').classList.add('show-err');
+            ok = false;
+        }
+
+        if (!ok) return;
+
+        /* Show loading */
+        overlay.style.display = 'flex';
+        olMsg.textContent = 'Saving your details...';
+
+        var payload = { name: name, age: age, phone: phone, language: lang };
+
+        /* POST to backend */
+        fetch('/register-user', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            localStorage.setItem('registered_user', JSON.stringify(payload));
+            olMsg.textContent = 'Opening AI Crop Recommendation...';
+            setTimeout(function() { window.location.href = '/app'; }, 400);
+        })
+        .catch(function() {
+            /* Offline fallback */
+            localStorage.setItem('registered_user', JSON.stringify(payload));
+            window.location.href = '/app';
+        });
+    });
+}());
+</script>
+</body>
+</html>

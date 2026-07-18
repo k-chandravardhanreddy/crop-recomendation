@@ -1,0 +1,28 @@
+Model accuracy: 91.05%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Banana       1.00      1.00      1.00        30
+  Black Gram       0.55      0.60      0.57        30
+    Chickpea       0.97      0.97      0.97        30
+     Coconut       1.00      1.00      1.00        30
+      Coffee       1.00      1.00      1.00        30
+      Cotton       0.96      0.90      0.93        30
+  Green Gram       0.52      0.37      0.43        30
+   Groundnut       0.81      0.87      0.84        30
+        Jute       1.00      1.00      1.00        30
+       Maize       0.93      0.93      0.93        30
+       Mango       1.00      1.00      1.00        30
+       Onion       1.00      1.00      1.00        30
+  Pigeon Pea       0.62      0.70      0.66        30
+      Potato       1.00      1.00      1.00        30
+        Rice       1.00      1.00      1.00        30
+     Soybean       1.00      1.00      1.00        30
+   Sugarcane       1.00      0.97      0.98        30
+      Tomato       1.00      1.00      1.00        30
+       Wheat       0.91      1.00      0.95        30
+
+    accuracy                           0.91       570
+   macro avg       0.91      0.91      0.91       570
+weighted avg       0.91      0.91      0.91       570
