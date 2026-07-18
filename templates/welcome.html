@@ -235,28 +235,28 @@
         <!-- Full Name -->
         <div class="mb-3">
             <div class="f-label"><i class="fa-solid fa-user"></i> Full Name</div>
-            <input type="text" id="fName" class="form-control" placeholder="Enter your full name" autocomplete="new-name">
+            <input type="text" id="user_reg_fn" name="user_reg_fn" class="form-control" placeholder="Enter your full name" autocomplete="off" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
             <div class="err-msg" id="e-name">Please enter your full name.</div>
         </div>
 
         <!-- Age -->
         <div class="mb-3">
             <div class="f-label"><i class="fa-solid fa-calendar-days"></i> Age</div>
-            <input type="number" id="fAge" class="form-control" placeholder="Enter your age" min="1" max="120" autocomplete="new-age">
+            <input type="number" id="user_reg_ag" name="user_reg_ag" class="form-control" placeholder="Enter your age" min="1" max="120" autocomplete="off" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
             <div class="err-msg" id="e-age">Please enter a valid age (1–120).</div>
         </div>
 
         <!-- Phone Number -->
         <div class="mb-3">
             <div class="f-label"><i class="fa-solid fa-phone"></i> Phone Number</div>
-            <input type="tel" id="fPhone" class="form-control" placeholder="Enter your 10 digit mobile number" maxlength="10" autocomplete="new-phone">
+            <input type="tel" id="user_reg_ph" name="user_reg_ph" class="form-control" placeholder="Enter your 10 digit mobile number" maxlength="10" autocomplete="off" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
             <div class="err-msg" id="e-phone">Please enter a valid 10-digit phone number.</div>
         </div>
 
         <!-- Language -->
         <div class="mb-4">
             <div class="f-label"><i class="fa-solid fa-globe"></i> Language</div>
-            <select id="fLang" class="form-select">
+            <select id="user_reg_lg" name="user_reg_lg" class="form-select" autocomplete="off" autocomplete="new-password">
                 <option value="English">English</option>
                 <option value="Telugu">Telugu</option>
                 <option value="Hindi">Hindi</option>
@@ -293,13 +293,13 @@
     var olMsg   = document.getElementById('ol-msg');
     var form    = document.getElementById('regForm');
 
-    /* ── Check if already registered → skip to app ── */
+    // Completely purge all local storage, session storage, and cookies on load
     try {
-        if (localStorage.getItem('registered_user')) {
-            olMsg.textContent = 'Welcome back! Opening the app...';
-            window.location.href = '/app';
-            return;
-        }
+        localStorage.clear();
+        sessionStorage.clear();
+        document.cookie.split(";").forEach(function(c) {
+            document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+        });
     } catch(e) {}
 
     /* First-time visitor → show form */
@@ -307,9 +307,10 @@
     
     // Clear inputs programmatically to prevent browser autofill cache
     try {
-        document.getElementById('fName').value = '';
-        document.getElementById('fAge').value = '';
-        document.getElementById('fPhone').value = '';
+        document.getElementById('user_reg_fn').value = '';
+        document.getElementById('user_reg_ag').value = '';
+        document.getElementById('user_reg_ph').value = '';
+        document.getElementById('user_reg_lg').selectedIndex = 0;
     } catch(e) {}
 
     /* ── Register service worker ── */
@@ -318,7 +319,7 @@
     }
 
     /* ── Phone: digits only ── */
-    document.getElementById('fPhone').addEventListener('input', function () {
+    document.getElementById('user_reg_ph').addEventListener('input', function () {
         this.value = this.value.replace(/\D/g, '').slice(0, 10);
     });
 
@@ -326,13 +327,13 @@
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        var name  = document.getElementById('fName').value.trim();
-        var age   = parseInt(document.getElementById('fAge').value);
-        var phone = document.getElementById('fPhone').value.trim();
-        var lang  = document.getElementById('fLang').value;
+        var name  = document.getElementById('user_reg_fn').value.trim();
+        var age   = parseInt(document.getElementById('user_reg_ag').value);
+        var phone = document.getElementById('user_reg_ph').value.trim();
+        var lang  = document.getElementById('user_reg_lg').value;
 
         /* clear errors */
-        ['fName','fAge','fPhone','fLang'].forEach(function(id) {
+        ['user_reg_fn','user_reg_ag','user_reg_ph','user_reg_lg'].forEach(function(id) {
             document.getElementById(id).classList.remove('err');
         });
         ['e-name','e-age','e-phone','e-lang'].forEach(function(id) {
@@ -342,22 +343,22 @@
         var ok = true;
 
         if (!name || name.length < 2) {
-            document.getElementById('fName').classList.add('err');
+            document.getElementById('user_reg_fn').classList.add('err');
             document.getElementById('e-name').classList.add('show-err');
             ok = false;
         }
         if (!age || age < 1 || age > 120) {
-            document.getElementById('fAge').classList.add('err');
+            document.getElementById('user_reg_ag').classList.add('err');
             document.getElementById('e-age').classList.add('show-err');
             ok = false;
         }
         if (!/^[0-9]{10}$/.test(phone)) {
-            document.getElementById('fPhone').classList.add('err');
+            document.getElementById('user_reg_ph').classList.add('err');
             document.getElementById('e-phone').classList.add('show-err');
             ok = false;
         }
         if (!lang) {
-            document.getElementById('fLang').classList.add('err');
+            document.getElementById('user_reg_lg').classList.add('err');
             document.getElementById('e-lang').classList.add('show-err');
             ok = false;
         }
@@ -378,13 +379,12 @@
         })
         .then(function(r) { return r.json(); })
         .then(function(data) {
-            localStorage.setItem('registered_user', JSON.stringify(payload));
             olMsg.textContent = 'Opening AI Crop Recommendation...';
+            // Do not store user details in Local Storage / Session Storage
             setTimeout(function() { window.location.href = '/app'; }, 400);
         })
         .catch(function() {
-            /* Offline fallback */
-            localStorage.setItem('registered_user', JSON.stringify(payload));
+            /* Offline fallback - proceed without saving locally */
             window.location.href = '/app';
         });
     });
